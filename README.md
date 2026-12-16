@@ -77,7 +77,7 @@ Every function produces identical results to Python at the binary representation
 - [x] `trunc`
 - [x] `ulp`
 
-### math.integer (6/6, requires `num-bigint` or `malachite-bigint` feature)
+### math.integer (6/6, requires `bigint` feature)
 
 - [x] `comb`
 - [x] `factorial`
@@ -154,8 +154,9 @@ assert_eq!(
 ## Features
 
 - `complex` (default) - Enable cmath module for complex number functions
-- `num-bigint` - Enable integer functions using num-bigint
-- `malachite-bigint` - Enable integer functions using malachite-bigint
+- `bigint` - Enable integer functions using num-bigint
+- `num-bigint` - Same as `bigint`, selecting num-bigint explicitly
+- `malachite-bigint` - Enable integer functions using malachite-bigint instead of num-bigint; enabling it together with `num-bigint` is an error
 - `mul_add` - Use hardware FMA for bit-exact macOS compatibility
 
 ## Module Structure

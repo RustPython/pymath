@@ -186,7 +186,7 @@ Python `OverflowError` → `Error::ERANGE`
 - `src/math/misc.rs` - frexp, ldexp, modf, fmod, copysign, isclose, ulp, etc.
 - `src/math/gamma.rs` - gamma, lgamma, erf, erfc
 - `src/math/aggregate.rs` - fsum, prod, sumprod, dist (vector operations)
-- `src/math/integer.rs` - gcd, lcm, isqrt, comb, perm, factorial (requires `_bigint` feature)
+- `src/math/integer.rs` - gcd, lcm, isqrt, comb, perm, factorial (requires `bigint` feature)
 
 ### cmath module (requires `complex` feature)
 - `src/cmath.rs` - Main module, `special_type`, `special_value!` macro, shared constants

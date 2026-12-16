@@ -5,9 +5,15 @@
 //! for RustPython's internal implementation.
 
 use super::integer::perm_comb_small;
+#[cfg(all(feature = "malachite-bigint", feature = "num-bigint"))]
+compile_error!("select either malachite-bigint or num-bigint, not both");
+
 #[cfg(feature = "malachite-bigint")]
 pub(crate) use malachite_bigint::{BigInt, BigUint};
-#[cfg(feature = "num-bigint")]
+// num-bigint is always a dependency so that it is the backend when no backend feature is selected.
+#[cfg(feature = "malachite-bigint")]
+use num_bigint as _;
+#[cfg(not(feature = "malachite-bigint"))]
 pub(crate) use num_bigint::{BigInt, BigUint};
 use num_traits::{One, Signed, ToPrimitive};
 

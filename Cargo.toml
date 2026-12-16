@@ -3,16 +3,18 @@ name = "pymath"
 authors = ["Jeong, YunWon <jeong@youknowone.org>"]
 repository = "https://github.com/RustPython/pymath"
 description = "A binary representation compatible Rust implementation of Python's math library."
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 license = "PSF-2.0"
 
 [features]
 default = ["complex"]
 complex = ["dep:num-complex"]
-num-bigint = ["_bigint", "dep:num-bigint"]
-malachite-bigint = ["_bigint", "dep:malachite-bigint"]
-_bigint = ["dep:num-traits", "dep:num-integer"]  # Internal feature. User must use num-bigint or malachite-bigint instead.
+# Integer functions. They use num-bigint unless malachite-bigint is enabled.
+# Enabling both num-bigint and malachite-bigint is an error.
+bigint = ["dep:num-bigint", "dep:num-traits", "dep:num-integer"]
+num-bigint = ["bigint"]
+malachite-bigint = ["bigint", "dep:malachite-bigint"]
 
 # Do not enable this feature unless you really need it.
 # CPython didn't intend to use FMA for its math library.

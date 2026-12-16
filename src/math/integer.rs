@@ -1,7 +1,7 @@
 //! math.integer
 //!
 //! Integer-related mathematical functions.
-//! This module requires either `num-bigint` or `malachite-bigint` feature.
+//! This module requires the `bigint` feature.
 
 use super::bigint::{BigInt, BigUint};
 use num_integer::Integer;
